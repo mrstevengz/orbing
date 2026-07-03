@@ -96,7 +96,7 @@ export function initRenderer(bodies) {
 
     //Iteracion para construir las texturas de los planetas
 
-    //REVISAR ESTA SECCION
+    //Seccion que decide la textura de el cuerpo. MeshBasic ignora la luz, MeshStandard reacciona a la luz
     let material;
     if (look.glow) {
       //Si el objeto brilla (el sol) usar una textura que ignora todas las luces (el sol no deberia tener un lado oscuro, ya que es la luz)
@@ -105,13 +105,17 @@ export function initRenderer(bodies) {
         tex.colorSpace = THREE.SRGBColorSpace;
         material = new THREE.MeshBasicMaterial({ map: tex });
       } else {
+        //Si falla la textura y no se le asigna, usar un color standard.
         material = new THREE.MeshBasicMaterial({ color: look.color });
       }
     } else if (look.texture) {
+      //Si no brilla, cargar la textura
       const tex = textureLoader.load(look.texture);
       tex.colorSpace = THREE.SRGBColorSpace;
+      //Asignarle la textura
       material = new THREE.MeshStandardMaterial({ map: tex });
     } else {
+      //Si no carga la textura, asignarle un color
       material = new THREE.MeshStandardMaterial({ color: look.color });
     }
 
