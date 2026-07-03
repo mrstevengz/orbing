@@ -39,14 +39,13 @@ export function computeAccelerations(bodies, g) {
       // Ley de gravitacion universal
       const magnitude = (g * bodyA.mass * bodyB.mass) / (r * r);
 
-      //REVISAR ESTA PARTE BIEN
+      //Magnitud multiplicada por el vector unitario de la fecla de direccion, para obtener la direccion de la fuerza
       fx += magnitude * (dx / r);
       fy += magnitude * (dy / r);
       fz += magnitude * (dz / r);
     }
 
-    //REVISAR ESTA PARTE BIEN, CONCEPTUALMENTE
-    //Aceleracion de cuerpo en vector
+    //Aceleracion de cuerpo = fuerza neta / masa (con direccion)
     accelerations.push({
       x: fx / bodyA.mass,
       y: fy / bodyA.mass,

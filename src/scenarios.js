@@ -1,9 +1,11 @@
-// Datos:
+// Datos Iniciales:
 //   masa del Sol          = 1.989×10³⁰ kg
 //   masa de la Tierra     = 5.972×10²⁴ kg
 //   distancia Sol–Tierra  = 150×10⁹ m
 //   velocidad de la Tierra= 29 885 m/s
 
+//Consiste de un arreglo de "cuerpos" (tierra, sol marte, etc)
+//Es una funcion porque se necesita una copia cada vez que se reinicia la simulacion, ya que la posicion y velocidad en el lugar cambian
 export function sunEarth(sunMass = 1.989e30, earthSpeed = 29885) {
   return [
     {
